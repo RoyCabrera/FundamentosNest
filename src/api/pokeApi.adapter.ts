@@ -1,18 +1,32 @@
 import axios from "axios";
 
+export interface HttpAdapter {
 
+    get<T>(url: string): Promise<T>;
+}
+
+
+
+
+export class PokeApiFetchAdapter implements HttpAdapter {
+    async get<T>(url: string): Promise<T> {
+        const resp = await fetch(url);
+        const data: T = await resp.json();
+        console.log('Usando Fetch');
+        return data;
+    }
+}
 
 export class PokeApiAdapter {
 
     private readonly axios = axios;
 
-async get(url:string){
-    const {data} = await this.axios.get(url);
-    return data;
-}
+    async get<T>(url: string): Promise<T> {
+        const { data } = await this.axios.get<T>(url);
+        console.log('Usando Axios');
+        return data;
+    }
 
-post(url:string, data:any){
 
-}
 
 }
